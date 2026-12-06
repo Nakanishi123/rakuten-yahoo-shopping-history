@@ -2,6 +2,18 @@
 
 楽天市場と Yahoo!ショッピングの注文一覧を巡回し、指定期間の注文詳細を JSON に保存するブラウザー拡張です。各サイトの表示内容を取得するため、対象のブラウザーでそれぞれログインしてください。一覧用タブに加え、注文詳細を最大 5 件ずつ並行取得するためのタブが開き、詳細の取得後に自動で閉じます。取得中はこれらのタブを閉じず、ブラウザーを終了しないでください。ポップアップは閉じても構いません。
 
+## ダウンロード
+
+[Releases](https://github.com/Nakanishi123/rakuten-yahoo-shopping-history/releases/latest) からブラウザー用 ZIP をダウンロードできます。
+
+- Chrome: `-chrome.zip` を展開し、`chrome://extensions` のデベロッパーモードで「パッケージ化されていない拡張機能を読み込む」から展開したフォルダーを選択します。
+- Firefox: `-firefox.zip` は未署名です。`about:debugging#/runtime/this-firefox` の「一時的なアドオンを読み込む」から ZIP を選択します。一時アドオンは Firefox の再起動で解除されます。
+- `SHA256SUMS.txt` で ZIP のチェックサムを確認できます。
+
+## リリース手順
+
+`package.json` と `package-lock.json` のバージョンを更新し、`main` にマージしてから同じバージョンのタグ（例: `v1.0.0`）をプッシュします。GitHub Actions がテストとビルドを実行し、成功した場合に ZIP とチェックサムを GitHub Releases へ公開します。
+
 ## 開発・ビルド
 
 ```sh
