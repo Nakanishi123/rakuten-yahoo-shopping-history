@@ -1,6 +1,6 @@
 {
   "name": "shopping-history-archive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "楽天市場とYahoo!ショッピングの購入履歴をJSONに保存",
   "type": "module",

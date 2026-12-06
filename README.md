@@ -4,15 +4,17 @@
 
 ## ダウンロード
 
-[Releases](https://github.com/Nakanishi123/rakuten-yahoo-shopping-history/releases/latest) からブラウザー用 ZIP をダウンロードできます。
+[Releases](https://github.com/Nakanishi123/rakuten-yahoo-shopping-history/releases/latest) からブラウザー用ファイルをダウンロードできます。
 
 - Chrome: `-chrome.zip` を展開し、`chrome://extensions` のデベロッパーモードで「パッケージ化されていない拡張機能を読み込む」から展開したフォルダーを選択します。
-- Firefox: `-firefox.zip` は未署名です。`about:debugging#/runtime/this-firefox` の「一時的なアドオンを読み込む」から ZIP を選択します。一時アドオンは Firefox の再起動で解除されます。
-- `SHA256SUMS.txt` で ZIP のチェックサムを確認できます。
+- Firefox: `-firefox.xpi` をダウンロードし、Firefox の `about:addons` で歯車メニューの「ファイルからアドオンをインストール」を選んでファイルを開き、追加を許可します。Mozilla 署名済みのため、通常版 Firefox にインストールでき、再起動後も利用できます。デベロッパーモードや一時的なアドオンの読み込みは不要です。更新時は新しい XPI を同じ手順でインストールしてください。
+- `SHA256SUMS.txt` で ZIP と XPI のチェックサムを確認できます。
 
 ## リリース手順
 
-`package.json` と `package-lock.json` のバージョンを更新し、`main` にマージしてから同じバージョンのタグ（例: `v1.0.0`）をプッシュします。GitHub Actions がテストとビルドを実行し、成功した場合に ZIP とチェックサムを GitHub Releases へ公開します。
+事前に Mozilla Add-ons の開発者アカウントで [API 認証情報](https://addons.mozilla.org/developers/addon/api/key/) を取得し、GitHub Actions のリポジトリ Secrets に JWT issuer を `WEB_EXT_API_KEY`、JWT secret を `WEB_EXT_API_SECRET` として登録します。同じアカウントで以降のバージョンも署名します。
+
+`package.json` と `package-lock.json` のバージョンを更新し、`main` にマージしてから同じバージョンのタグ（例: `v1.0.0`）をプッシュします。GitHub Actions がテストとビルドを実行し、Firefox 版を Mozilla に非公開（unlisted）で署名申請します。初回登録も自動で行い、ソースコードとビルド手順を各バージョンで提出します。署名が成功すると ZIP、署名済み XPI、チェックサムを GitHub Releases へ公開します。Firefox の固定 ID は `wxt.config.ts` に定義しており、更新時も変更しないでください。Mozilla の審査や署名が失敗・タイムアウトした場合はリリースされません。
 
 ## 開発・ビルド
 
